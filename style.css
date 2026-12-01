@@ -292,8 +292,12 @@ footer.site .bottom{margin-top:3rem;padding-top:1.3rem;border-top:1px solid var(
 /* Mobile sticky call */
 .sticky-call{display:none}
 @media (max-width:720px){
-  .sticky-call{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:60;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:.6rem 12px;gap:.6rem;box-shadow:0 -6px 20px rgba(0,0,0,.08)}
-  .sticky-call .btn{flex:1;justify-content:center;padding:.75rem .5rem;font-size:.95rem}
+  .sticky-call{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:60;background:#fff;border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));gap:10px;box-shadow:0 -4px 16px rgba(0,0,0,.06);transform:translate3d(0,0,0);transition:transform .2s ease}
+  .sticky-call .btn{flex:1 1 0;min-width:0;justify-content:center;gap:.45rem;height:48px;padding:0 .5rem;font-size:.98rem;box-shadow:none;white-space:nowrap}
+  .sticky-call .btn:hover{transform:none}
+  .sticky-call .btn svg{flex:none}
+  .sticky-call.kb{transform:translate3d(0,110%,0)}
+  .float-stack.kb{opacity:0;pointer-events:none}
   body{padding-bottom:70px}
 }
 @media (max-width:560px){.float.f1{position:static;margin-top:.9rem;max-width:none;animation:none;box-shadow:var(--shadow)}.hero-img{aspect-ratio:4/3}}

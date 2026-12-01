@@ -45,6 +45,13 @@ window.SEMPLAN="https://wig.semplan2.de/?client=542314b3-5bdd-46f9-86e0-35c25edf
   if(box||document.querySelector('[data-next]'))load((window.API_BASE||'')+'/api/termine','/termine.json');
   var fl=document.getElementById('tfilter');
   if(fl)fl.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;fl.querySelectorAll('button').forEach(function(x){x.classList.add('ghost')});b.classList.remove('ghost');apply(b.getAttribute('data-f'))});
+  // Mobile Sticky-Leiste: bei offener Tastatur ausblenden (verhindert iOS-Fehler "Leiste hängt in der Bildschirmmitte")
+  (function(){var bar=document.getElementById('sticky-call');if(!bar)return;var wa=document.querySelector('.float-stack');var t;
+    function isField(el){return el&&/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)&&el.type!=='checkbox'&&el.type!=='radio'&&el.type!=='submit'}
+    function hide(on){bar.classList.toggle('kb',on);if(wa)wa.classList.toggle('kb',on)}
+    document.addEventListener('focusin',function(e){if(isField(e.target)){clearTimeout(t);hide(true)}});
+    document.addEventListener('focusout',function(){clearTimeout(t);t=setTimeout(function(){if(!isField(document.activeElement))hide(false)},250)});
+  })();
   // Formular
   var f=document.getElementById('leadform');
   if(f){
