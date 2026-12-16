@@ -354,6 +354,21 @@ nav.main .dd-foot a{display:inline;padding:0;font-weight:700;color:var(--red);fo
   nav.main .dd h5{margin-top:.4rem}
 }
 
+/* Desktop-Menü: Menüpunkte und Telefon-Knopf immer einzeilig, in schmaleren Fenstern kompakter */
+@media (min-width:1021px){
+  .logo{flex-shrink:0}
+  nav.main>ul>li>a,nav.main .dd-toggle{white-space:nowrap}
+}
+@media (min-width:1021px) and (max-width:1240px){
+  nav.main>ul>li>a,nav.main .dd-toggle{padding:.55rem .6rem;font-size:.9rem}
+  nav.main .cta a{padding:.6rem .95rem;margin-left:.3rem}
+}
+@media (min-width:1021px) and (max-width:1080px){
+  nav.main>ul>li>a,nav.main .dd-toggle{padding-left:.42rem;padding-right:.42rem}
+  nav.main .cta a{padding-left:.8rem;padding-right:.8rem}
+  nav.main .dd{left:-60px}
+}
+
 /* Cookie-Hinweis */
 .consent{position:fixed;left:16px;bottom:16px;z-index:70;max-width:360px;width:calc(100% - 32px);opacity:0;transform:translateY(16px);transition:.4s cubic-bezier(.2,.8,.2,1)}
 .consent.show{opacity:1;transform:none}
