@@ -241,7 +241,7 @@ form.lead .btn{margin-top:1.2rem;width:100%;justify-content:center}
 .form-msg.ok{display:block;background:#e9f5ec;color:#1f6b36}
 .form-msg.err{display:block;background:var(--red-soft);color:var(--red-dark)}
 .contact-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:3.5rem;align-items:start}
-@media (max-width:900px){.contact-grid{grid-template-columns:1fr}}
+@media (max-width:900px){.contact-grid{grid-template-columns:minmax(0,1fr)}}
 .contact-list{list-style:none;padding:0;margin:0;display:grid;gap:1.1rem}
 .contact-list li{display:flex;gap:1rem;align-items:flex-start}
 .contact-list .ico{width:44px;height:44px;border-radius:12px;background:var(--red-soft);color:var(--red);display:grid;place-items:center;flex:none;font-weight:800}
@@ -368,6 +368,14 @@ nav.main .dd-foot a{display:inline;padding:0;font-weight:700;color:var(--red);fo
   nav.main .cta a{padding-left:.8rem;padding-right:.8rem}
   nav.main .dd{left:-60px}
 }
+
+/* Handy: nichts ragt über den Bildschirmrand (lange Wörter und Links umbrechen, Spalten dürfen schrumpfen) */
+h1,h2,h3,.prose{overflow-wrap:break-word}
+@media (max-width:900px){
+  .course-hero .wrap,.course-body .wrap{grid-template-columns:minmax(0,1fr)}
+  .factbox dd{overflow-wrap:anywhere;hyphens:auto;-webkit-hyphens:auto}
+}
+@media (max-width:420px){h1,h2,h3{hyphens:auto;-webkit-hyphens:auto}}
 
 /* Cookie-Hinweis */
 .consent{position:fixed;left:16px;bottom:16px;z-index:70;max-width:360px;width:calc(100% - 32px);opacity:0;transform:translateY(16px);transition:.4s cubic-bezier(.2,.8,.2,1)}
